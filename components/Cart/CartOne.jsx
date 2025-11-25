@@ -5,6 +5,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { FaTrash, FaPlus, FaMinus } from 'react-icons/fa'; // Fixed imports
+import Link from 'next/link';
 
 export default function CartOne() {
     const [items, setItems] = useState([
@@ -122,24 +123,30 @@ export default function CartOne() {
                                 </div>
                             </div>
 
+                            {/* Coupon Input */}
                             <div className="mt-8 flex gap-3">
                                 <input
                                     type="text"
                                     placeholder="Coupon Code"
                                     className="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                                 />
-                                <button className="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200">
+                                <button className="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition">
                                     Apply
                                 </button>
                             </div>
 
-                            <button className="w-full mt-6 bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 shadow-lg">
-                                Proceed to Checkout
-                            </button>
+                            {/* Action Buttons with proper Link */}
+                            <Link href="/checkout" className="block w-full mt-6">
+                                <button className="w-full bg-blue-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition shadow-lg">
+                                    Proceed to Checkout
+                                </button>
+                            </Link>
 
-                            <button className="w-full mt-4 text-gray-600 font-medium py-3 border border-gray-300 rounded-xl hover:bg-gray-50">
-                                Continue Shopping
-                            </button>
+                            <Link href="/products" className="block w-full mt-4">
+                                <button className="w-full text-gray-600 font-medium py-3 border border-gray-300 rounded-xl hover:bg-gray-50 transition">
+                                    Continue Shopping
+                                </button>
+                            </Link>
                         </div>
                     </div>
                 </div>
